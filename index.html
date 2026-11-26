@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thessaloniki Crime & Safety - C2 Writing Task</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            margin-top: 40px;
+        }
+        .sources-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: #fff;
+            border: 2px solid #000;
+            padding: 20px;
+            width: 300px;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card h3 {
+            text-align: center;
+            margin-top: 0;
+            font-size: 18px;
+        }
+        .card p {
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .source-credit {
+            font-size: 12px;
+            color: #555;
+            margin-top: 15px;
+            text-align: right;
+            font-style: italic;
+        }
+
+        /* Chart specific styles */
+        .chart-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 150px;
+            border-bottom: 2px solid #333;
+            border-left: 2px solid #333;
+            margin: 20px 10px 10px 10px;
+            padding-bottom: 5px;
+            position: relative;
+        }
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 45%;
+        }
+        .bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 5px;
+            height: 100%;
+            width: 100%;
+            justify-content: center;
+        }
+        .bar {
+            width: 30px;
+            background-color: #ecf0f1;
+            border: 2px solid #000;
+            position: relative;
+        }
+        .bar-fill {
+            background-color: #3498db;
+            width: 100%;
+            height: 100%;
+        }
+        .bar-label {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .year-label {
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .y-axis-label {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            font-size: 10px;
+            color: #666;
+        }
+
+        /* Pie Chart styles */
+        .pie-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .pie-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        .color-box {
+            width: 15px;
+            height: 15px;
+            margin-right: 10px;
+            border: 1px solid #333;
+        }
+
+        /* Quote Bubble styles */
+        .quote-bubble {
+            border: 2px solid #000;
+            border-radius: 20px;
+            padding: 15px;
+            position: relative;
+            background: #fff;
+            margin-top: 20px;
+            margin-bottom: 25px; /* Added margin to accommodate the tail */
+            font-style: italic;
+        }
+        .quote-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 20px;
+            border-width: 20px 20px 0;
+            border-style: solid;
+            border-color: #000 transparent transparent transparent;
+        }
+        .quote-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -16px;
+            left: 22px;
+            border-width: 18px 18px 0;
+            border-style: solid;
+            border-color: #fff transparent transparent transparent;
+            z-index: 1;
+        }
+        .quote-author {
+            text-align: right;
+            font-weight: bold;
+            margin-top: 25px;
+            font-size: 13px;
+            font-style: normal;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Prompt section */
+        .prompt-box {
+            background: #e8f4f8;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 5px;
+        }
+        .prompt-box h2 {
+            margin-top: 0;
+            border-bottom: none;
+            color: #2c3e50;
+        }
+        .prompt-box ol {
+            padding-left: 20px;
+        }
+        .prompt-box li {
+            margin-bottom: 10px;
+        }
+        .prompt-box .reminder {
+            background: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border: 1px solid #bce0fd;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Michigan C2 Writing Task</h1>
+        <p>Topic: Crime and Safety in Thessaloniki</p>
+    </header>
+
+    <div class="container">
+        
+        <h2>The Sources</h2>
+        <div class="sources-grid">
+            
+            <!-- Source 1: Chart -->
+            <div class="card">
+                <h3>Public Perception of Safety</h3>
+                <p style="text-align: center; font-size: 12px; margin-bottom: 0;">Percentage of residents who feel "safe" walking alone at night</p>
+                
+                <div class="chart-container">
+                    <div class="y-axis-label">100%</div>
+                    <div class="bar-group">
+                        <div class="bars">
+                            <div class="bar" style="height: 62%; background-color: #3498db;">
+                                <span class="bar-label">62%</span>
+                            </div>
+                        </div>
+                        <div class="year-label">2018</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bars">
+                            <div class="bar" style="height: 54%; background-color: #3498db;">
+                                <span class="bar-label">54%</span>
+                            </div>
+                        </div>
+                        <div class="year-label">2020</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bars">
+                            <div class="bar" style="height: 41%; background-color: #3498db;">
+                                <span class="bar-label">41%</span>
+                            </div>
+                        </div>
+                        <div class="year-label">2022</div>
+                    </div>
+                    <div class="bar-group">
+                        <div class="bars">
+                            <div class="bar" style="height: 38%; background-color: #3498db;">
+                                <span class="bar-label">38%</span>
+                            </div>
+                        </div>
+                        <div class="year-label">2024</div>
+                    </div>
+                </div>
+                
+                <div class="source-credit">- based on an annual survey by the Aristotle University of Thessaloniki (AUTH)</div>
+            </div>
+
+            <!-- Source 2: Infographic List -->
+            <div class="card">
+                <h3>Most Common Crimes (2024)</h3>
+                <ul class="pie-list">
+                    <li><span class="color-box" style="background-color: #e74c3c;"></span> Petty theft & pickpocketing (47%)</li>
+                    <li><span class="color-box" style="background-color: #f1c40f;"></span> Car break-ins & vehicle theft (21%)</li>
+                    <li><span class="color-box" style="background-color: #2ecc71;"></span> Vandalism & graffiti (15%)</li>
+                    <li><span class="color-box" style="background-color: #3498db;"></span> Cybercrime & online fraud (11%)</li>
+                    <li><span class="color-box" style="background-color: #9b59b6;"></span> Other (assault, burglary, etc.) (6%)</li>
+                </ul>
+                <div class="source-credit">- compiled from Thessaloniki Police Directorate statistics</div>
+            </div>
+
+            <!-- Source 3: Quote -->
+            <div class="card">
+                <h3>Expert Opinion</h3>
+                <div class="quote-bubble">
+                    "The problem isn't just the police — it's the empty buildings and abandoned lots in the city center. When a neighborhood looks neglected, crime moves in. We need urban regeneration, not just more patrols."
+                    <div class="quote-author">- Dr. Kostas Georgiadis,<br>Urban Planning Researcher</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Writing Prompt -->
+        <div class="prompt-box">
+            <h2>Writing Prompt: Article</h2>
+            <p><strong>You have been asked to write an article for your college magazine on the topic of crime and safety in Thessaloniki. Using the information from the three sources, write an article (approximately 300–350 words) in which you:</strong></p>
+            
+            <ol>
+                <li><strong>Describe</strong> the current situation regarding crime and public safety in Thessaloniki, using the data provided.</li>
+                <li><strong>Discuss</strong> the possible causes of the problem, drawing on the sources.</li>
+                <li><strong>Propose</strong> at least two realistic solutions, and <strong>evaluate</strong> which one you believe would be most effective.</li>
+            </ol>
+
+            <div class="reminder">
+                <strong>Remember to:</strong>
+                <ul>
+                    <li>Give your article an <strong>attention-grabbing title</strong>.</li>
+                    <li>Use an appropriate <strong>register and tone</strong> for a magazine article (engaging, semi-formal).</li>
+                    <li><strong>Synthesize</strong> the sources rather than simply listing them.</li>
+                    <li>Conclude with a <strong>strong final thought</strong> that leaves the reader with something to consider.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
